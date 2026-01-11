@@ -228,7 +228,7 @@ export default function Index({ users, roles }) {
 
             <div className="w-full space-y-4 pb-10">
                 {/* Toolbar */}
-                <div className="flex items-center justify-between gap-4">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div className="relative w-full max-w-sm">
                         <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                         <Input
@@ -244,33 +244,36 @@ export default function Index({ users, roles }) {
                             className="pl-10 bg-white dark:bg-slate-900 shadow-sm"
                         />
                     </div>
-                    <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                            <Button
-                                variant="outline"
-                                className="bg-white dark:bg-slate-900 shadow-sm"
-                            >
-                                Columns <ChevronDown className="ml-2 h-4 w-4" />
-                            </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
-                            {table
-                                .getAllColumns()
-                                .filter((col) => col.getCanHide())
-                                .map((column) => (
-                                    <DropdownMenuCheckboxItem
-                                        key={column.id}
-                                        className="capitalize"
-                                        checked={column.getIsVisible()}
-                                        onCheckedChange={(v) =>
-                                            column.toggleVisibility(!!v)
-                                        }
-                                    >
-                                        {column.id}
-                                    </DropdownMenuCheckboxItem>
-                                ))}
-                        </DropdownMenuContent>
-                    </DropdownMenu>
+                    <div className="flex items-center gap-2">
+                        <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                                <Button
+                                    variant="outline"
+                                    className="bg-white dark:bg-slate-900 shadow-sm"
+                                >
+                                    Columns{" "}
+                                    <ChevronDown className="ml-2 h-4 w-4" />
+                                </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end">
+                                {table
+                                    .getAllColumns()
+                                    .filter((col) => col.getCanHide())
+                                    .map((column) => (
+                                        <DropdownMenuCheckboxItem
+                                            key={column.id}
+                                            className="capitalize"
+                                            checked={column.getIsVisible()}
+                                            onCheckedChange={(v) =>
+                                                column.toggleVisibility(!!v)
+                                            }
+                                        >
+                                            {column.id}
+                                        </DropdownMenuCheckboxItem>
+                                    ))}
+                            </DropdownMenuContent>
+                        </DropdownMenu>
+                    </div>
                 </div>
 
                 {/* Sesuai instruksi Anda: Container Tabel dengan Max-Width agar tidak overflow screen */}
@@ -279,9 +282,7 @@ export default function Index({ users, roles }) {
                         <Table className="md:w-full table-auto">
                             <TableHeader className="bg-slate-50/50 dark:bg-slate-800/50">
                                 {table.getHeaderGroups().map((hg) => (
-                                    <TableRow
-                                        key={hg.id}
-                                    >
+                                    <TableRow key={hg.id}>
                                         {hg.headers.map((header) => (
                                             <TableHead
                                                 key={header.id}
@@ -371,7 +372,7 @@ export default function Index({ users, roles }) {
             >
                 <DialogContent className="max-w-[90vw] md:max-w-[400px] rounded-lg">
                     <DialogHeader>
-                        <div className="flex items-center gap-2 mb-2 text-warning">
+                        <div className="flex flex-row items-center justify-center gap-2 mb-2 text-warning">
                             <AlertCircle className="h-5 w-5 text-amber-500" />
                             <DialogTitle>Konfirmasi</DialogTitle>
                         </div>

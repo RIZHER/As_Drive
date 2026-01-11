@@ -207,7 +207,7 @@ export default function Index({ permissions }) {
         <AuthenticatedLayout header="Permission Management">
             <Head title="Permissions" />
 
-            <div className="w-full space-y-4 pb-10 px-2 sm:px-0">
+            <div className="w-full space-y-4 pb-10">
                 {/* TOOLBAR */}
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div className="relative w-full max-w-sm">
@@ -443,7 +443,7 @@ export default function Index({ permissions }) {
             >
                 <DialogContent className="max-w-[90vw] md:max-w-[400px] rounded-2xl">
                     <DialogHeader>
-                        <div className="flex items-center gap-2 mb-2 text-destructive">
+                        <div className="flex flex-row items-center justify-center gap-2 mb-2 text-destructive">
                             <AlertCircle className="h-6 w-6" />
                             <DialogTitle>Hapus Permission?</DialogTitle>
                         </div>

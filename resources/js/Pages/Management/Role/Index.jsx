@@ -213,7 +213,7 @@ export default function Index({ roles, allPermissions }) {
         {
             id: "actions",
             header: () => (
-                <div className="text-right pr-4 font-bold text-slate-700 dark:text-slate-300">
+                <div className="text-right pr-4 font-bold text-slate-700 dark:text-slate-300 me-10 md:me-0">
                     Aksi
                 </div>
             ),
@@ -602,11 +602,12 @@ export default function Index({ roles, allPermissions }) {
             >
                 <DialogContent className="max-w-[90vw] md:max-w-[400px] rounded-lg p-6">
                     <DialogHeader>
-                        <div className="flex items-center gap-2 mb-2 text-destructive">
+                        <div className="flex flex-row items-center justify-center gap-2 mb-2 text-destructive w-full">
                             <AlertCircle className="h-6 w-6" />
                             <DialogTitle className="text-lg">
                                 Hapus Role?
                             </DialogTitle>
+                            <DialogDescription></DialogDescription>
                         </div>
                         <div className="text-sm text-muted-foreground">
                             Anda akan menghapus role{" "}

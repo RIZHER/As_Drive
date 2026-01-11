@@ -24,12 +24,12 @@ export default function UpdateProfileInformationForm({ user, mustVerifyEmail, st
             <DialogTrigger asChild>
                 <Button variant="outline" size="sm">Edit Profile</Button>
             </DialogTrigger>
-            <DialogContent className="sm:max-w-[425px]">
-                <DialogHeader>
+            <DialogContent className="max-w-[90vw] md:max-w-[400px] rounded-lg">
+                <DialogHeader className="space-y-3">
                     <DialogTitle>Update Profile</DialogTitle>
                     <DialogDescription>Modify your account details. Click save when you're done.</DialogDescription>
                 </DialogHeader>
-                <form onSubmit={submit} className="space-y-4 py-4">
+                <form onSubmit={submit} className="space-y-4">
                     <div className="space-y-2">
                         <Label htmlFor="name">Full Name</Label>
                         <Input id="name" value={data.name} onChange={(e) => setData('name', e.target.value)} required />

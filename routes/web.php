@@ -4,6 +4,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Management\UserController;
 use App\Http\Controllers\Management\RoleController;
 use App\Http\Controllers\Management\PermissionController;
+use App\Http\Controllers\Storage\StorageController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -19,7 +20,7 @@ Route::get('/', function () {
 
 Route::get('/dashboard', function () {
     return Inertia::render('Dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+})->middleware(['auth', 'verified', 'permission:dashboard'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -27,8 +28,14 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+Route::middleware(['auth', 'verified'])->prefix('storage')->group(function () {
+    // Sub-item Drive
+    Route::get('/private', [StorageController::class, 'private'])->name('private.drive');
+    Route::get('/group', [StorageController::class, 'group'])->name('group.drive');
+    Route::get('/portal', [StorageController::class, 'portal'])->name('client.portal');
+});
 
-Route::middleware(['auth', 'permission:user.manage'])->prefix('management')->group(function () {
+Route::middleware(['auth', 'verified', 'permission:user.manage'])->prefix('management')->group(function () {
     // User Management
     Route::get('/users', [UserController::class, 'index'])->name('users.index');
     Route::patch('/users/{user}/toggle', [UserController::class, 'toggleActive'])->name('users.toggle');

@@ -21,7 +21,7 @@ export default function Welcome({ auth }) {
                             </Button>
                         ) : (
                             <>
-                                <Button asChild variant="ghost">
+                                <Button asChild variant="secondary" className="border border-primary">
                                     <Link href={route('login')}>Log in</Link>
                                 </Button>
                                 <Button asChild variant="default">

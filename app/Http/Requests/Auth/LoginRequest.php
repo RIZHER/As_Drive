@@ -53,7 +53,7 @@ class LoginRequest extends FormRequest
         if (!$user->is_active) {
             Auth::logout(); // Paksa logout jika belum aktif
             throw ValidationException::withMessages([
-                'email' => 'Akun Anda belum aktif. Silakan hubungi Admin untuk validasi.',
+                'email' => 'Your account is not active. Please contact the Admin for validation.',
             ]);
         }
 

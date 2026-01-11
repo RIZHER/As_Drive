@@ -21,14 +21,14 @@ export default function ForgotPassword({ status }) {
         <GuestLayout>
             <Head title="Forgot Password" />
 
-            <div className="flex flex-col space-y-2 text-center mb-6">
+            <div className="flex flex-col space-y-2 text-center">
                 <div className="mx-auto bg-primary/10 p-3 rounded-full mb-2">
                     <MailQuestion className="h-6 w-6 text-primary" />
                 </div>
-                <h1 className="text-xl font-semibold tracking-tight">
+                <h1 className="text-2xl font-semibold tracking-tight">
                     Reset Password
                 </h1>
-                <p className="text-sm text-muted-foreground px-2">
+                <p className="text-sm mx-auto max-w-[280px] md:max-w-[500px]">
                     Enter your email and we'll send you a link to get back into your account.
                 </p>
             </div>

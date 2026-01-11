@@ -23,7 +23,7 @@ export default function GuestLayout({ children }) {
 
             {/* Sisi Kanan: Form Auth */}
             <div className="lg:p-8">
-                <div className="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[350px]">
+                <div className="mx-auto flex w-full flex-col justify-center space-y-10 sm:w-[350px]">
                     {children}
                 </div>
             </div>

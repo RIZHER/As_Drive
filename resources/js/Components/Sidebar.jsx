@@ -22,6 +22,7 @@ import {
 const menuItems = [
     {
         group: "Main",
+        permission: 'dashboard',
         items: [
             { label: 'Dashboard', href: 'dashboard', icon: LayoutDashboard },
         ]
@@ -29,9 +30,9 @@ const menuItems = [
     {
         group: "Storage",
         items: [
-            { label: 'Private Drive', href: '#', icon: FolderLock },
+            { label: 'Private Drive',permission: 'private.drive', href: '#', icon: FolderLock },
             { label: 'Group Drive', permission: 'grup.drive', href: '#', icon: Users2 },
-            { label: 'Client Portal', href: '#', icon: UserCircle },
+            { label: 'Client Portal',permission: 'client.portal', href: '#', icon: UserCircle },
         ]
     },
     {

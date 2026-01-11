@@ -26,7 +26,7 @@ export default function DeleteUserForm() {
             <AlertDialogTrigger asChild>
                 <Button variant="destructive">Delete My Account</Button>
             </AlertDialogTrigger>
-            <AlertDialogContent>
+            <AlertDialogContent className="max-w-[90vw] md:max-w-[400px] rounded-lg">
                 <AlertDialogHeader>
                     <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
                     <AlertDialogDescription>

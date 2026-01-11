@@ -30,9 +30,9 @@ const menuItems = [
     {
         group: "Storage",
         items: [
-            { label: 'Private Drive',permission: 'private.drive', href: '#', icon: FolderLock },
-            { label: 'Group Drive', permission: 'grup.drive', href: '#', icon: Users2 },
-            { label: 'Client Portal',permission: 'client.portal', href: '#', icon: UserCircle },
+            { label: 'Private Drive',permission: 'private.drive', href: 'private.index', icon: FolderLock },
+            { label: 'Group Drive', permission: 'grup.drive', href: 'group.index', icon: Users2 },
+            { label: 'Client Portal',permission: 'client.portal', href: 'portal.index', icon: UserCircle },
         ]
     },
     {

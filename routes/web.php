@@ -29,10 +29,14 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::middleware(['auth', 'verified'])->prefix('storage')->group(function () {
-    // Sub-item Drive
-    Route::get('/private', [StorageController::class, 'private'])->name('private.drive');
-    Route::get('/group', [StorageController::class, 'group'])->name('group.drive');
-    Route::get('/portal', [StorageController::class, 'portal'])->name('client.portal');
+    // Private Drive
+    Route::get('/private', [StorageController::class, 'private'])->name('private.index');
+
+    // Group Drive
+    Route::get('/group', [StorageController::class, 'group'])->name('group.index');
+
+    //Client Portal
+    Route::get('/portal', [StorageController::class, 'portal'])->name('portal.index');
 });
 
 Route::middleware(['auth', 'verified', 'permission:user.manage'])->prefix('management')->group(function () {

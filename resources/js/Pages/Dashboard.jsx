@@ -19,7 +19,7 @@ export default function Dashboard() {
             <Head title="Dashboard" />
 
             {/* Gunakan overflow-hidden pada kontainer utama untuk mencegah scroll-x */}
-            <div className="max-w-full overflow-hidden">
+            <div className="max-w-full overflow-hidden pb-10">
                 <div className="space-y-6">
 
                     {/* Stats Grid - Gunakan grid-cols-1 sebagai default mobile */}

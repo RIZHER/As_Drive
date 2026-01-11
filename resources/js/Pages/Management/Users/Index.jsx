@@ -196,7 +196,7 @@ export default function Index({ users, roles }) {
                     <Button
                         variant="secondary"
                         size="sm"
-                        className="h-8 px-2 text-emerald-600 bg-emerald-50 hover:bg-emerald-100 border-none transition-colors"
+                        className="h-8 px-2 gap-2 transition-all border-none text-emerald-700 bg-emerald-50 hover:!bg-emerald-200 dark:bg-indigo-500/20 dark:text-indigo-400 dark:hover:!bg-indigo-500/50"
                         onClick={() => openRoleModal(row.original)}
                     >
                         <Settings2 className="h-4 w-4" />
@@ -226,7 +226,7 @@ export default function Index({ users, roles }) {
         <AuthenticatedLayout header="User Management">
             <Head title="Users List" />
 
-            <div className="w-full space-y-4 pb-10">
+            <div className="w-full space-y-4 max-w-7xl mx-auto pb-10">
                 {/* Toolbar */}
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div className="relative w-full max-w-sm">
@@ -303,7 +303,7 @@ export default function Index({ users, roles }) {
                                     table.getRowModel().rows.map((row) => (
                                         <TableRow
                                             key={row.id}
-                                            className="transition-colors hover:bg-slate-50/30"
+                                            className="transition-colors hover:bg-slate-100/50 dark:hover:bg-slate-800/10"
                                         >
                                             {row
                                                 .getVisibleCells()

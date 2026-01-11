@@ -222,7 +222,7 @@ export default function Index({ roles, allPermissions }) {
                     <Button
                         variant="secondary"
                         size="sm"
-                        className="h-8 px-2 text-amber-600 bg-amber-50 hover:bg-amber-100 border-none"
+                        className="h-8 px-2 border-none transition-all text-amber-600 bg-amber-50 hover:!bg-amber-100 dark:bg-orange-500/10 dark:text-orange-400 dark:hover:!bg-orange-500/20"
                         onClick={() => openEditModal(row.original)}
                     >
                         <Edit2 className="h-4 w-4" />
@@ -233,7 +233,7 @@ export default function Index({ roles, allPermissions }) {
                     <Button
                         variant="secondary"
                         size="sm"
-                        className="h-8 px-2 text-emerald-600 bg-emerald-50 hover:bg-emerald-100 border-none transition-colors"
+                        className="h-8 px-2 border-none transition-all text-emerald-600 bg-emerald-50 hover:!bg-emerald-100 dark:bg-emerald-500/10 dark:text-emerald-400 dark:hover:!bg-emerald-500/20"
                         onClick={() => openPermissionModal(row.original)}
                     >
                         <Settings2 className="h-4 w-4" />
@@ -244,7 +244,7 @@ export default function Index({ roles, allPermissions }) {
                     <Button
                         variant="secondary"
                         size="sm"
-                        className="h-8 px-2 text-destructive bg-destructive/10 hover:bg-destructive/20 border-none"
+                        className="h-8 px-2 border-none transition-all text-destructive bg-destructive/10 hover:!bg-destructive/20 dark:bg-red-500/10 dark:text-red-400 dark:hover:!bg-red-500/20"
                         onClick={() => openDeleteModal(row.original)}
                     >
                         <Trash2 className="h-4 w-4" />
@@ -275,7 +275,7 @@ export default function Index({ roles, allPermissions }) {
         <AuthenticatedLayout header="Role Management">
             <Head title="Roles" />
 
-            <div className="w-full space-y-4 pb-10">
+            <div className="w-full max-w-7xl mx-auto space-y-4 pb-10">
                 {/* TOOLBAR */}
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div className="relative w-full max-w-sm">
@@ -359,7 +359,7 @@ export default function Index({ roles, allPermissions }) {
                                     table.getRowModel().rows.map((row) => (
                                         <TableRow
                                             key={row.id}
-                                            className="transition-colors hover:bg-slate-50/30"
+                                            className="transition-colors hover:bg-slate-100/50 dark:hover:bg-slate-800/10"
                                         >
                                             {row
                                                 .getVisibleCells()
